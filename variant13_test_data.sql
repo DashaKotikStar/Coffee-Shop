@@ -1,15 +1,6 @@
--- =============================================
--- ВАРИАНТ 13: КОФЕЙНЯ
--- Файл: variant13_test_data.sql -- тестовые данные
--- Запускать ПОСЛЕ variant13_zadanie2.sql
--- Скрипт повторяемый: можно запускать много раз
--- =============================================
-
 USE Kofeynya13_ShubinaDasha;
 
--- =============================================
--- ОЧИСТКА (в обратном порядке связей)
--- =============================================
+-- ОЧИСТКА
 DELETE FROM Order_Items;
 DELETE FROM Orders;
 DELETE FROM Shifts;
@@ -37,9 +28,7 @@ ALTER TABLE Sizes AUTO_INCREMENT = 1;
 ALTER TABLE Baristas AUTO_INCREMENT = 1;
 ALTER TABLE Clients AUTO_INCREMENT = 1;
 
--- =============================================
 -- СПРАВОЧНИКИ
--- =============================================
 
 -- Размеры: базовый S = 200 мл (от него считается коэффициент в триггере)
 INSERT INTO Sizes (size_name, volume_ml) VALUES
@@ -97,9 +86,7 @@ INSERT INTO Clients (last_name, first_name, middle_name, phone, email, loyalty_p
 ('Петрова', 'Мария',  'Сергеевна', '+79006667788', 'maria@mail.ru',  0),
 ('Смирнова','Ольга',  'Викторовна','+79007778899', NULL,             0);
 
--- =============================================
 -- ТРАНЗАКЦИИ
--- =============================================
 
 -- Смены (обе в декабре, чтобы отчёт «за месяц» увидел данные)
 INSERT INTO Shifts (barista_id, shift_date, start_time, end_time, cash_open, cash_close) VALUES
@@ -125,9 +112,7 @@ INSERT INTO Order_Items (order_id, drink_id, size_id, modifier_id, quantity, pri
 (3, 1, 3, 2,    1, 300.00),  -- капучино L + кокос. молоко (260+40)
 (4, 3, 1, NULL, 1, 150.00);  -- американо S
 
--- =============================================
 -- ПРОВЕРКА (ожидаемые результаты)
--- =============================================
 SELECT COUNT(*) AS clients  FROM Clients;   -- 3
 SELECT COUNT(*) AS orders   FROM Orders;    -- 4
 SELECT COUNT(*) AS items    FROM Order_Items; -- 8
