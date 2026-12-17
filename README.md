@@ -18,7 +18,7 @@
 | `variant13_zadanie2.sql` | Схема БД: 12 таблиц с PK, FK, UNIQUE, индексами |
 | `variant13_test_data.sql` | Тестовые данные (справочники, рецепты, смены, заказы, позиции) |
 | `variant13_zadanie3.sql` | Бизнес-логика: 2 триггера + 4 представления (маскировка, отчёты, себестоимость) |
-| `variant13_zadanie4.sql` | Миграция для продакшна (ALTER TABLE + diff «было → стало») |
+| `variant13_zadanie4.sql` | Миграция для продакшна (ALTER TABLE + diff «было -> стало») |
 | `erd.png` | ERD-диаграмма (скриншот из drawDB) |
 | `README.md` | Этот файл |
 
